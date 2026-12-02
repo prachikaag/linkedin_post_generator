@@ -1,0 +1,127 @@
+# ============================================================
+# CONTENT PILLARS & EDITORIAL MISSION
+# This file captures what you write about and why.
+# It is injected into the post-generator to shape angle selection.
+# Edit freely — changes take effect on the next run.
+# ============================================================
+
+# ── What You Stand For ────────────────────────────────────
+editorial_mission: >
+  Showing professionals how to build with AI today — not wait for it.
+  Every post is a signal: I am paying attention to AI, I have an opinion,
+  and I know what it means for brands and marketers in the real world.
+
+# ── The 5 Content Pillars ─────────────────────────────────
+# Every post should map to at least one of these pillars.
+# If a news story doesn't fit any pillar, skip it.
+
+pillars:
+
+  - id: "new_capability"
+    name: "New AI Feature or Model Drop"
+    description: >
+      Any new feature, model, or capability released by a tracked AI company.
+      ChatGPT, Claude, Perplexity, Gemini, ElevenLabs, Midjourney, Runway, Pika,
+      Cursor — when they ship something new, you write about it.
+    post_angle: >
+      What this feature actually does in plain language. How a brand team, marketer,
+      or creative could use it right now. What changes and what stays the same.
+    trigger_keywords:
+      - launch
+      - release
+      - update
+      - new feature
+      - introduces
+      - ships
+      - available now
+      - preview
+
+  - id: "bigtech_move"
+    name: "Big Tech AI Announcement"
+    description: >
+      AI-related announcements from Microsoft, Google, Apple, Amazon, Meta, Nvidia,
+      Salesforce, Adobe — the platforms that brands already live inside.
+    post_angle: >
+      The enterprise and brand impact — not the chip count or parameter specs.
+      What does this mean for the tools marketers use every day?
+    trigger_keywords:
+      - Microsoft Copilot
+      - Azure AI
+      - Apple Intelligence
+      - Amazon Bedrock
+      - Agentforce
+      - Adobe Firefly
+      - Google Workspace AI
+
+  - id: "funding_signal"
+    name: "AI Startup Funding & Market Signals"
+    description: >
+      Investment rounds, acquisitions, IPOs, and valuation milestones in the AI space.
+      Where capital is flowing tells you where the market is heading.
+    post_angle: >
+      What this funding tells us about the direction of AI. Which category
+      is getting validated. What it means for how brands will work in 2–3 years.
+    trigger_keywords:
+      - funding
+      - raises
+      - Series A
+      - Series B
+      - valuation
+      - acquired
+      - IPO
+      - unicorn
+      - investment round
+
+  - id: "experiment_log"
+    name: "Human-in-the-Loop Experiment"
+    description: >
+      Personal experiments using AI tools in real brand, marketing, or creative work.
+      What you actually tried. What worked. What surprised you. Honest results only.
+    post_angle: >
+      First-person account. What I set out to do, the tool I used, what happened.
+      No hype. The post ends with a specific insight or lesson brands can steal.
+    trigger_keywords:
+      - I tried
+      - I tested
+      - experiment
+      - hands on
+      - what I learned
+      - workflow
+      - behind the scenes
+
+  - id: "youtube_demo"
+    name: "AI Company YouTube Video or Live Demo"
+    description: >
+      A major YouTube release or live demo from an AI company. These often
+      show capabilities before the official product launch and generate high
+      discussion — worth writing about while the conversation is live.
+    post_angle: >
+      What the demo actually shows. The one thing that stood out.
+      Why brand teams should watch it, explained in plain language.
+    trigger_keywords:
+      - YouTube
+      - demo
+      - keynote
+      - live event
+      - announcement video
+      - watch
+      - showed
+
+# ── Topics to Explicitly Avoid ────────────────────────────
+# Articles that match these topics are deprioritised in scoring.
+avoid_topics:
+  - "AI regulation for its own sake (unless it directly affects brand/marketing)"
+  - "Academic AI research with no near-term practical application"
+  - "Crypto/blockchain AI crossovers"
+  - "AI companions or dating apps"
+  - "Deep geopolitical AI policy (unless major brand impact)"
+
+# ── Post Frequency Goal ────────────────────────────────────
+posting_cadence:
+  target_per_week: 3
+  max_per_day: 1
+  preferred_days:
+    - Tuesday
+    - Wednesday
+    - Thursday
+  preferred_times: "08:00–10:00 local time"  # highest LinkedIn engagement window

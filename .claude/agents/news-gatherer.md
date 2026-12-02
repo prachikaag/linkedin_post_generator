@@ -66,7 +66,13 @@ For each article, build a combined text string: `title + " " + summary` (lowerca
 
 ## Step 5 — Deduplicate
 
-Remove articles that duplicate ones already processed:
+**Part A — Skip already-posted articles:**
+Read all `.md` files in the `posts/` directory. For each file, extract the YAML frontmatter and collect every URL listed under `all_sources[*].url`. Build a set of `already_posted_urls`.
+
+If an article's `url` appears in `already_posted_urls`, discard it — it has already been covered in a previous post. This prevents regenerating posts about the same news on the next pipeline run.
+
+**Part B — Deduplicate within this batch:**
+Remove articles that duplicate ones already seen in the current batch:
 - Normalize title: lowercase, keep only alphanumeric, truncate to 60 chars. If this normalized key was seen → skip
 - If the URL (exact match) was seen → skip
 

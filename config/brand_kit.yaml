@@ -5,12 +5,13 @@
 # ============================================================
 
 # ── Who You Are ───────────────────────────────────────────
+# FILL IN: Replace placeholder values with your real details before first run.
 author:
-  name: "Your Name"
-  title: "Your Professional Title"
-  # Example: "Brand Strategist | AI Enthusiast | Helping brands navigate the AI era"
+  name: "Your Name"                       # e.g. "Prachi Kaag"
+  title: "Your Professional Title"        # e.g. "Brand Strategist & AI Experimentalist"
+  # Your LinkedIn headline — appears in bio context, not in post body
   tagline: "Helping brands understand and leverage AI in the real world"
-  location: "Your City, Country"
+  location: "Your City, Country"          # e.g. "New York, NY"
   industries:
     - "Marketing & Brand Strategy"
     - "Artificial Intelligence"
@@ -93,6 +94,38 @@ brand:
     - "The AI startup ecosystem and what it means for brands and agencies"
     - "Experimenting with AI in your own work and sharing honest results"
 
+  # ── Specific triggers that always prompt a post ──────────
+  # Any of these events should automatically generate a draft post.
+  post_triggers:
+    new_feature_launch:
+      description: "Any new feature, model release, or product update from tracked AI companies"
+      companies:
+        - ChatGPT / OpenAI
+        - Claude / Anthropic
+        - Perplexity
+        - Gemini / Google DeepMind
+        - ElevenLabs
+        - Midjourney
+        - Runway / Pika (AI video)
+        - Cursor / GitHub Copilot (AI coding)
+      angle: "What this feature does in plain English and what it means for brand teams"
+
+    youtube_video_launch:
+      description: "Major YouTube demo or keynote from AI companies (tracked via YouTube RSS)"
+      angle: "What the demo shows and why brands should watch it"
+
+    bigtech_ai_news:
+      description: "AI announcements from Microsoft, Google, Apple, Amazon, Meta, Nvidia, Salesforce, Adobe"
+      angle: "The enterprise or brand impact — not just the tech spec"
+
+    ai_startup_funding:
+      description: "Funding rounds, acquisitions, IPOs in AI space"
+      angle: "What the investment tells us about where the market is heading"
+
+    human_in_loop_experiment:
+      description: "Personal experiments using AI tools in real work"
+      angle: "What I tried, what worked, what surprised me — honest results"
+
   # Example angles you love to write about
   content_angles:
     - "I tried [AI tool] for [use case] — here's what actually happened"
@@ -100,6 +133,8 @@ brand:
     - "The real reason [AI development] matters for marketers"
     - "[Trending topic] explained without the hype"
     - "What [funding/acquisition] tells us about where AI is heading"
+    - "[AI tool] dropped a new video — here's the one thing that changes everything for brand teams"
+    - "Everyone is talking about [AI development]. Here's the angle nobody's mentioning."
 
   # Hashtag strategy
   hashtags:

@@ -24,7 +24,7 @@ The orchestrator will supply a JSON object in your task with:
 
 ---
 
-## Step 1 — Read the Brand Kit
+## Step 1 — Read the Brand Kit and Content Pillars
 
 Read `config/brand_kit.yaml` and extract:
 
@@ -38,6 +38,13 @@ Read `config/brand_kit.yaml` and extract:
 - `brand.hashtags.rotate_from` — pick from these to reach `brand.max_hashtags` total
 - `brand.post_length` — target length (short / medium / long)
 - `research_standards.min_sources` — minimum distinct sources to cite (default 4)
+
+Read `config/content_pillars.yaml` and extract:
+- `editorial_mission` — the overarching editorial purpose; keep this in mind throughout
+- `pillars` — the 5 content pillars. Match the articles to the most fitting pillar and use that pillar's `post_angle` as the lens for the post. If multiple pillars apply, pick the dominant one.
+- `avoid_topics` — if the articles primarily cover an avoid topic, write a note in the frontmatter (`status: "low-priority"`) but still generate the post
+
+**Pillar matching rule**: scan the article titles and summaries. The pillar whose `trigger_keywords` best match the content is the primary pillar. Record it as `content_pillar` in the frontmatter.
 
 ---
 
@@ -116,6 +123,7 @@ Write the file with this frontmatter before the post body:
 ---
 title: "<primary article title>"
 date: "YYYY-MM-DD"
+content_pillar: "<matching pillar id from content_pillars.yaml>"
 primary_source_url: "<articles[0].url>"
 primary_source_name: "<articles[0].source_name>"
 all_sources:

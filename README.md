@@ -50,13 +50,16 @@ Run the pipeline in dry-run mode — fetch and rank news only, don't generate po
 
 ## Configuration
 
-All settings live in `config/`:
+All settings live in `config/` — every file is standalone and human-editable:
 
 | File | Purpose |
 |------|---------|
-| `config/sources.yaml` | RSS feeds and API sources to fetch from |
-| `config/topics.yaml` | Companies, keywords, and freshness settings |
-| `config/brand_kit.yaml` | Author voice, tone, writing style, and hashtag rules |
+| `config/brand_kit.yaml` | **Start here.** Your name, voice, tone, writing style, and hashtag rules |
+| `config/content_pillars.yaml` | Your 5 editorial pillars — what you write about and from which angle |
+| `config/topics.yaml` | Companies and keywords to track; freshness and scoring settings |
+| `config/sources.yaml` | RSS feeds and optional API sources to fetch news from |
+
+**First-time setup**: open `config/brand_kit.yaml` and fill in the `author` section (name, title, tagline, location). Everything else works out of the box.
 
 Edit these files directly — changes take effect on the next run.
 
@@ -132,7 +135,28 @@ Edit `config/brand_kit.yaml` to set:
 - Hashtag strategy
 - Minimum sources per post
 
-The post-generator agent reads this file on every run — no restarts needed.
+---
+
+## Customising Your Content Pillars
+
+Edit `config/content_pillars.yaml` to control:
+- Your **editorial mission** — the one-sentence "why" behind all your posts
+- Your **5 content pillars** — what you write about and from which angle
+  - `new_capability` — new AI features and model releases
+  - `bigtech_move` — Microsoft / Google / Apple / Amazon / Adobe AI announcements
+  - `funding_signal` — AI startup funding and market signals
+  - `experiment_log` — your own AI experiments (human-in-the-loop)
+  - `youtube_demo` — AI company demos and keynote videos
+- **Topics to avoid** — articles that get deprioritised even if they score well
+- **Posting cadence** — target frequency and best days/times
+
+Each pillar has a `post_angle` that tells the post-generator how to frame the story. Edit these angles to match your voice and what your audience responds to.
+
+---
+
+## Customising Your Brand (continued)
+
+The post-generator agent reads both `brand_kit.yaml` and `content_pillars.yaml` on every run — no restarts needed.
 
 ---
 
