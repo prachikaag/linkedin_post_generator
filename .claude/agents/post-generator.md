@@ -1,5 +1,5 @@
 ---
-description: Reads config/brand_kit.yaml, then writes a research-backed LinkedIn post synthesising a supplied cluster of articles and trending keywords, and saves it as a YAML-frontmatter markdown draft in posts/.
+description: Reads config/brand_kit.yaml and config/tone_of_voice.yaml, then writes a research-backed LinkedIn post synthesising a supplied cluster of articles and trending keywords, and saves it as a YAML-frontmatter markdown draft in posts/.
 tools: Read, Write
 ---
 
@@ -24,7 +24,7 @@ The orchestrator will supply a JSON object in your task with:
 
 ---
 
-## Step 1 — Read the Brand Kit
+## Step 1 — Read the Brand Kit and Tone Guide
 
 Read `config/brand_kit.yaml` and extract:
 
@@ -38,6 +38,16 @@ Read `config/brand_kit.yaml` and extract:
 - `brand.hashtags.rotate_from` — pick from these to reach `brand.max_hashtags` total
 - `brand.post_length` — target length (short / medium / long)
 - `research_standards.min_sources` — minimum distinct sources to cite (default 4)
+
+Then read `config/tone_of_voice.yaml` and extract:
+- `persona.archetype` and `persona.one_liner` — who the author is
+- `voice.traits` — the specific voice qualities and their signals
+- `writing.never` — absolute prohibitions on words and phrases
+- `phrases_to_avoid` — specific phrases that undermine the voice
+- `content_lenses` — which angle best fits the anchor article's topic
+- `signature_phrases` — natural phrases that sound like the author
+
+Use all of this alongside the brand kit to shape every sentence.
 
 ---
 
