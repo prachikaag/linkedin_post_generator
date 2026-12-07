@@ -33,12 +33,24 @@ Check `.env` for `NOTION_PAGE_ID` to determine if Notion publishing is enabled.
 
 ---
 
+## Step 0 — Check Manual Post Ideas (optional fast path)
+
+Read `config/post_ideas.yaml`. Check the `queued` list.
+
+If there are queued items with `priority: high`:
+- Note these as anchor topics — the post-generator should write about them first
+- For each queued item, the `source_hint` URL (if provided) counts as a primary source
+
+This runs in addition to, not instead of, automated news discovery.
+
+---
+
 ## Step 1 — Gather News
 
 Spawn the **news-gatherer** subagent (defined in `.claude/agents/news-gatherer.md`).
 
 Task for the subagent:
-> "Fetch AI news articles from the RSS feeds and topics config and return a scored JSON array."
+> "Fetch AI news articles from the RSS feeds and topics config and return a scored JSON array. If WebFetch is unavailable (network-blocked environment), fall back to WebSearch."
 
 Receive the JSON array of articles. If the array is empty, print:
 > "No relevant articles found. Try increasing max_article_age_hours or lowering min_relevance_score in config/topics.yaml."

@@ -1,0 +1,44 @@
+# ============================================================
+# MANUAL POST IDEAS QUEUE
+# Add topics you want to write about — the pipeline checks
+# this file first and generates posts for queued items.
+#
+# HOW TO USE:
+#   1. Add an entry under `queued` with a topic and angle
+#   2. Run the pipeline — it will generate a post for it
+#   3. After the post is saved, move the entry to `completed`
+#
+# TIP: Great for reacting to something you spotted yourself
+# that the auto-discovery might miss.
+# ============================================================
+
+queued:
+  # ── Add your ideas here ──────────────────────────────────
+  # - topic: "Claude 3.7 Sonnet extended thinking mode"
+  #   angle: "How brands can use AI with step-by-step reasoning for strategy work"
+  #   source_hint: "https://www.anthropic.com/news/claude-3-7-sonnet"
+  #   priority: high
+
+  # - topic: "Runway Gen-3 Alpha for brand video"
+  #   angle: "I tried generating a brand spot — here's what actually worked"
+  #   source_hint: ""
+  #   priority: medium
+
+  # ── Example human-in-the-loop experiment angles ──────────
+  # - topic: "Using AI to write a creative brief"
+  #   angle: "My prompt → AI draft → my edits → final. What the loop actually looks like."
+  #   source_hint: ""
+  #   priority: high
+
+  # - topic: "Perplexity vs ChatGPT for market research"
+  #   angle: "Same brief, two AI tools — which gave more useful output?"
+  #   source_hint: ""
+  #   priority: medium
+
+completed:
+  # Posts that have been generated from queued ideas
+  # (move entries here after the pipeline saves the draft)
+  #
+  # - topic: "..."
+  #   generated_post: "posts/2024-01-15_10-30-00_example.md"
+  #   date_generated: "2024-01-15"

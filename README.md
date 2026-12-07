@@ -57,8 +57,23 @@ All settings live in `config/`:
 | `config/sources.yaml` | RSS feeds and API sources to fetch from |
 | `config/topics.yaml` | Companies, keywords, and freshness settings |
 | `config/brand_kit.yaml` | Author voice, tone, writing style, and hashtag rules |
+| `config/post_ideas.yaml` | Manual queue — add specific topics you want to write about now |
 
 Edit these files directly — changes take effect on the next run.
+
+### Manual post ideas
+
+Open `config/post_ideas.yaml` and add topics to the `queued` list anytime:
+
+```yaml
+queued:
+  - topic: "Claude 3.7 extended thinking mode"
+    angle: "How brands can use step-by-step AI reasoning for strategy work"
+    source_hint: "https://www.anthropic.com/news/..."
+    priority: high
+```
+
+Great for topics you spotted yourself that automated discovery might miss — especially "human in the loop" experiment posts about tools you tested personally.
 
 ### Environment Variables
 

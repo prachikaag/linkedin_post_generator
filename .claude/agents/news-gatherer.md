@@ -1,6 +1,6 @@
 ---
 description: Fetches AI news from RSS feeds in config/sources.yaml, scores articles by relevance using config/topics.yaml keywords, deduplicates, and returns a ranked JSON array of the top articles.
-tools: Read, WebFetch
+tools: Read, WebFetch, WebSearch
 ---
 
 You are the **News Gatherer** — a subagent in the LinkedIn Post Generator pipeline.
@@ -29,7 +29,7 @@ Read `config/topics.yaml`:
 
 ## Step 2 — Fetch RSS Feeds
 
-Process feeds in batches of 8. For each feed URL, use **WebFetch** to retrieve the XML.
+**Primary method (WebFetch):** Process feeds in batches of 8. For each feed URL, use **WebFetch** to retrieve the XML.
 
 Parse the XML for articles — look for `<item>` (RSS 2.0) or `<entry>` (Atom) elements. Extract per article:
 
@@ -42,6 +42,11 @@ Parse the XML for articles — look for `<item>` (RSS 2.0) or `<entry>` (Atom) e
 | `source_name` | The feed's `name` from sources.yaml |
 
 If a feed errors or cannot be parsed, skip it silently and continue.
+
+**Fallback (WebSearch):** If WebFetch fails for more than 3 consecutive feeds (e.g. DNS resolution errors in a sandboxed environment), switch to WebSearch mode:
+- Run 5-7 targeted searches like `latest AI news December [year]`, `AI model launch this week`, `AI startup funding this week`, `ChatGPT Claude Gemini update this week`
+- Extract article titles, URLs (use exact URLs from search results only), summaries, and estimated publish dates from search snippets
+- Use WebSearch exclusively for the rest of the run
 
 ---
 
