@@ -56,7 +56,8 @@ All settings live in `config/`:
 |------|---------|
 | `config/sources.yaml` | RSS feeds and API sources to fetch from |
 | `config/topics.yaml` | Companies, keywords, and freshness settings |
-| `config/brand_kit.yaml` | Author voice, tone, writing style, and hashtag rules |
+| `config/brand_kit.yaml` | Author identity, brand focus areas, and hashtag strategy |
+| `config/tone_of_voice.yaml` | Writing style, post structure, dos/don'ts, and banned words |
 
 Edit these files directly — changes take effect on the next run.
 
@@ -124,15 +125,21 @@ Change `status: draft` to `status: published` to track what's gone live.
 
 ## Customising Your Brand
 
-Edit `config/brand_kit.yaml` to set:
+**`config/brand_kit.yaml`** — your identity and brand strategy:
 - Your name, title, and professional tagline
-- Tone traits (curious, pragmatic, opinionated, etc.)
-- Writing style rules (paragraph length, hook style, etc.)
-- Post structure preferences
-- Hashtag strategy
+- Brand focus areas (what lenses you write through)
+- Hashtag strategy (always-include and rotation pool)
+- Post length target and character limits
 - Minimum sources per post
 
-The post-generator agent reads this file on every run — no restarts needed.
+**`config/tone_of_voice.yaml`** — how you write:
+- Tone traits (curious, pragmatic, opinionated, etc.)
+- Writing style rules (paragraph length, hook style, sentence length, emoji rules)
+- Post structure blueprint (hook → context → evidence → take → so what → CTA → sources → hashtags)
+- Dos and don'ts
+- Banned words and their replacements
+
+The post-generator reads both files on every run — no restarts needed.
 
 ---
 

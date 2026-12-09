@@ -24,20 +24,23 @@ The orchestrator will supply a JSON object in your task with:
 
 ---
 
-## Step 1 — Read the Brand Kit
+## Step 1 — Read Brand Kit and Tone of Voice
 
 Read `config/brand_kit.yaml` and extract:
-
 - `author.name`, `author.title`, `author.tagline`
-- `tone_of_voice.primary_traits` — how the author comes across
-- `tone_of_voice.writing_style` — rules for every post
-- `tone_of_voice.post_structure` — the ordered blueprint to follow
-- `tone_of_voice.dos` and `tone_of_voice.donts`
 - `brand.focus_areas` — the lenses the author writes through
 - `brand.hashtags.always_include` — hashtags in every post
 - `brand.hashtags.rotate_from` — pick from these to reach `brand.max_hashtags` total
 - `brand.post_length` — target length (short / medium / long)
 - `research_standards.min_sources` — minimum distinct sources to cite (default 4)
+
+Read `config/tone_of_voice.yaml` and extract:
+- `primary_traits` — how the author comes across
+- `writing_style` — rules for every post
+- `post_structure` — the ordered blueprint to follow
+- `dos` and `donts`
+- `banned_words` — words never to use and their replacements
+- `signature_phrases` — optional phrases that feel distinctly the author's
 
 ---
 
